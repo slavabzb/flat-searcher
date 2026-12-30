@@ -1,11 +1,12 @@
 import json
+
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import Search, SearchResult, Flat
-from app.schemas.search import SearchCreate, SearchResponse
+from app.models import Flat, Search, SearchResult
 from app.schemas.flat import FlatResponse
+from app.schemas.search import SearchCreate, SearchResponse
 from app.services.orchestrator import SearchOrchestrator
 
 router = APIRouter()

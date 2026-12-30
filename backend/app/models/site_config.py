@@ -18,7 +18,9 @@ class SiteConfig(Base):
     cookies: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     # When cookies were last updated
-    updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+    )
 
     # Is this site enabled for searching
     enabled: Mapped[bool] = mapped_column(default=True)

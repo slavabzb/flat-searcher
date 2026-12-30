@@ -2,8 +2,8 @@
 import pytest
 from pydantic import ValidationError
 
-from app.schemas.search import SearchCriteria, RankingWeights, DealType
-from app.schemas.flat import FlatCreate, FlatResponse
+from app.schemas.flat import FlatCreate
+from app.schemas.search import DealType, RankingWeights, SearchCriteria
 
 
 class TestSearchCriteria:

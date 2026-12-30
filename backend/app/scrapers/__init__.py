@@ -1,6 +1,6 @@
+from app.scrapers.avito import AvitoScraper
 from app.scrapers.base import BaseScraper
 from app.scrapers.cian import CianScraper
-from app.scrapers.avito import AvitoScraper
 from app.scrapers.yandex_realty import YandexRealtyScraper
 
 SCRAPERS: dict[str, type[BaseScraper]] = {

@@ -1,9 +1,9 @@
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
-from fastapi import APIRouter, Depends, HTTPException
 
 from app.database import get_db
-from app.models import Search, SearchResult, Flat
+from app.models import Flat, Search, SearchResult
 from app.services.sheets_export import SheetsExporter
 
 router = APIRouter()

@@ -1,9 +1,8 @@
 """Tests for scraper classes."""
-import pytest
 
-from app.schemas.search import SearchCriteria, DealType
-from app.scrapers.cian import CianScraper
+from app.schemas.search import DealType, SearchCriteria
 from app.scrapers.avito import AvitoScraper
+from app.scrapers.cian import CianScraper
 from app.scrapers.yandex_realty import YandexRealtyScraper
 
 

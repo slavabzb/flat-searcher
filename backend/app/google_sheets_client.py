@@ -1,9 +1,7 @@
-import os
 import pickle
 from pathlib import Path
 
 from google.auth.transport.requests import Request
-from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 
@@ -122,7 +120,10 @@ def format_header_row(sheet_id: str, sheet_name: str) -> None:
                                     "green": 0.4,
                                     "blue": 0.8,
                                 },
-                                "textFormat": {"bold": True, "foregroundColor": {"red": 1, "green": 1, "blue": 1}},
+                                "textFormat": {
+                                    "bold": True,
+                                    "foregroundColor": {"red": 1, "green": 1, "blue": 1},
+                                },
                             }
                         },
                         "fields": "userEnteredFormat",

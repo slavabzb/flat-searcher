@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Flat, Search, SearchResult, SiteConfig
 from app.schemas.flat import FlatCreate
-from app.schemas.search import SearchCriteria, RankingWeights
+from app.schemas.search import RankingWeights, SearchCriteria
 from app.scrapers import SCRAPERS
 from app.services.ranker import Ranker
 

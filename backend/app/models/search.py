@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import DateTime, Float, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -18,12 +18,14 @@ class Search(Base):
     # Ranking weights (JSON)
     ranking_weights: Mapped[str | None] = mapped_column(Text, nullable=True)  # JSON
 
-    # Status
-    status: Mapped[str] = mapped_column(String(50), default="pending")  # pending, running, completed, failed
+    # Status: pending, running, completed, failed
+    status: Mapped[str] = mapped_column(String(50), default="pending")
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     # Results
-    results: Mapped[list["SearchResult"]] = relationship(back_populates="search", cascade="all, delete-orphan")
+    results: Mapped[list["SearchResult"]] = relationship(
+        back_populates="search", cascade="all, delete-orphan"
+    )
 
 
 class SearchResult(Base):

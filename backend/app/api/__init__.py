@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api import search, sites, sheets, ranking
+from app.api import ranking, search, sheets, sites
 
 api_router = APIRouter()
 api_router.include_router(search.router, prefix="/search", tags=["search"])

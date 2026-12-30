@@ -1,10 +1,9 @@
 """Tests for the ranking service."""
-import pytest
 import json
 
-from app.services.ranker import Ranker
-from app.schemas.search import SearchCriteria, RankingWeights, DealType
 from app.models import Flat
+from app.schemas.search import DealType, RankingWeights, SearchCriteria
+from app.services.ranker import Ranker
 
 
 def create_flat(**kwargs) -> Flat:
@@ -146,7 +145,8 @@ class TestRanker:
         )
         weights = RankingWeights(price=0.1, photos_count=2.0)
 
-        many_photos = create_flat(id=1, photos=json.dumps(["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10"]))
+        photos_list = ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10"]
+        many_photos = create_flat(id=1, photos=json.dumps(photos_list))
         few_photos = create_flat(id=2, photos=json.dumps(["p1"]))
 
         result = ranker.rank([few_photos, many_photos], criteria, weights)

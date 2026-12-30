@@ -1,13 +1,12 @@
 from datetime import datetime
 
-from app.models import Flat
 from app.google_sheets_client import (
-    authenticate,
     create_spreadsheet,
-    write_rows,
-    get_spreadsheet_url,
     format_header_row,
+    get_spreadsheet_url,
+    write_rows,
 )
+from app.models import Flat
 
 
 class SheetsExporter:

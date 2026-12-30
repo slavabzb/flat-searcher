@@ -1,4 +1,5 @@
 import os
+
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -7,9 +8,9 @@ from sqlalchemy.orm import sessionmaker
 os.environ["DATABASE_URL"] = "sqlite:///./test.db"
 
 from fastapi.testclient import TestClient
+
 from app.database import Base, get_db
 from app.main import app
-
 
 # Test database
 TEST_DATABASE_URL = "sqlite:///./test.db"
