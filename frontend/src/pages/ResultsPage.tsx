@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, RefreshCw, AlertCircle, CheckCircle } from 'lucide-react'
@@ -13,7 +12,7 @@ export default function ResultsPage() {
   const {
     data: search,
     isLoading: searchLoading,
-    refetch: refetchSearch,
+    refetch: _refetchSearch,
   } = useQuery({
     queryKey: ['search', id],
     queryFn: () => searchApi.get(id).then((r) => r.data),

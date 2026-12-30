@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Check, X, AlertCircle } from 'lucide-react'
+import { Check, AlertCircle } from 'lucide-react'
 import { SiteConfig, sitesApi } from '../api/client'
 
 interface SiteAuthProps {
